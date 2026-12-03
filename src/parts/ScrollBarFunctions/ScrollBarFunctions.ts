@@ -25,7 +25,7 @@ export const getNewDeltaPercent = (
   height: number,
   scrollBarHeight: number,
   relativeY: number,
-): any => {
+): { handleOffset: number; percent: number } => {
   const halfScrollBarHeight = scrollBarHeight / 2
   if (relativeY <= halfScrollBarHeight) {
     // clicked at top
