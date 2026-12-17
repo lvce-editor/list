@@ -24,9 +24,7 @@ const getActualContent = (content) => {
         if (line.startsWith('};')) {
           state = 'after-export'
           newLines.push('  readonly expect: any')
-          newLines.push(
-            '  readonly Locator: (selector: string, options?: any) => any',
-          )
+          newLines.push('  readonly Locator: (selector: string, options?: any) => any')
           newLines.push('}')
           newLines.push('')
           newLines.push('export interface Test {')
@@ -49,21 +47,12 @@ const getActualContent = (content) => {
 
 export const generateApiTypes = async () => {
   const ext = process.platform === 'win32' ? '' : ''
-  const bundleGeneratorPath = join(
-    root,
-    'node_modules',
-    '.bin',
-    'dts-bundle-generator' + ext,
-  )
-  await execa(
-    bundleGeneratorPath,
-    ['-o', 'dist/dist/index.d.ts', 'src/index.ts'],
-    {
-      cwd: root,
-      reject: false,
-      stdio: 'inherit',
-    },
-  )
+  const bundleGeneratorPath = join(root, 'node_modules', '.bin', 'dts-bundle-generator' + ext)
+  await execa(bundleGeneratorPath, ['-o', 'dist/dist/index.d.ts', 'src/index.ts'], {
+    cwd: root,
+    reject: false,
+    stdio: 'inherit',
+  })
   // const content = await readFile(join(root, 'dist', 'dist', 'api.d.ts'), 'utf8')
   // const actual = getActualContent(content)
   // await writeFile(join(root, 'dist', 'dist', 'api.d.ts'), actual)

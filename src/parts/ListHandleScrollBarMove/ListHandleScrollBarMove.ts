@@ -1,11 +1,7 @@
 import type { List } from '../List/List.ts'
 import { setDeltaY } from '../SetDeltaY/SetDeltaY.ts'
 
-const getNewPercent = (
-  contentHeight: number,
-  scrollBarHeight: number,
-  relativeY: number,
-): number => {
+const getNewPercent = (contentHeight: number, scrollBarHeight: number, relativeY: number): number => {
   if (relativeY <= contentHeight - scrollBarHeight / 2) {
     // clicked in middle
     return relativeY / (contentHeight - scrollBarHeight)
@@ -14,18 +10,8 @@ const getNewPercent = (
   return 1
 }
 
-export const handleScrollBarMove = <T, State extends List<T>>(
-  state: State,
-  eventY: number,
-): State => {
-  const {
-    finalDeltaY,
-    handleOffset,
-    headerHeight,
-    height,
-    scrollBarHeight,
-    y,
-  } = state
+export const handleScrollBarMove = <T, State extends List<T>>(state: State, eventY: number): State => {
+  const { finalDeltaY, handleOffset, headerHeight, height, scrollBarHeight, y } = state
   const relativeY = eventY - y - headerHeight - handleOffset
   const contentHeight = height - headerHeight
   const newPercent = getNewPercent(contentHeight, scrollBarHeight, relativeY)
