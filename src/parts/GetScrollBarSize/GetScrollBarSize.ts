@@ -1,8 +1,4 @@
-export const getScrollBarSize = (
-  size: number,
-  contentSize: number,
-  minimumSliderSize: number,
-): number => {
+export const getScrollBarSize = (size: number, contentSize: number, minimumSliderSize: number): number => {
   if (size >= contentSize) {
     return 0
   }

@@ -11,18 +11,10 @@ export const focusIndexScrollUp = <T, State extends List<T>>(
 ): State => {
   const { finalDeltaY, headerHeight, height, scrollBarHeight } = state
   const newMinLineY = index
-  const fittingItems = GetNumberOfVisibleItems.getNumberOfVisibleItems(
-    listHeight,
-    itemHeight,
-  )
+  const fittingItems = GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight)
   const newMaxLineY = Math.min(newMinLineY + fittingItems, itemsLength)
   const newDeltaY = newMinLineY * itemHeight
-  const scrollBarY = getScrollBarY(
-    newDeltaY,
-    finalDeltaY,
-    height - headerHeight,
-    scrollBarHeight,
-  )
+  const scrollBarY = getScrollBarY(newDeltaY, finalDeltaY, height - headerHeight, scrollBarHeight)
   return {
     ...state,
     deltaY: newDeltaY,
